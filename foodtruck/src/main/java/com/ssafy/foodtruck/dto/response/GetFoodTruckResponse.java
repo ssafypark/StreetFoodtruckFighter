@@ -1,7 +1,7 @@
 package com.ssafy.foodtruck.dto.response;
 
 import com.ssafy.foodtruck.db.entity.Category;
-import com.ssafy.foodtruck.dto.MenuDto;
+import com.ssafy.foodtruck.db.entity.Menu;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -13,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class GetFoodTruckResponse {
-	private List<MenuDto> menuDtoList;	// 메뉴리스트
+	private List<Menu> menuList;	// 메뉴리스트
 	private String name; //상호명
 	private Category category; //카테고리
 	private String phone; //전화번호
