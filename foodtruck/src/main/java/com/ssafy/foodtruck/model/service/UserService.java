@@ -7,6 +7,7 @@ import com.ssafy.foodtruck.dto.UserDtoReq;
 import com.ssafy.foodtruck.exception.ExistingEmailException;
 import com.ssafy.foodtruck.util.JwtTokenUtil;
 import com.ssafy.foodtruck.util.UserRole;
+import jdk.nashorn.internal.runtime.options.Option;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -60,6 +61,15 @@ public class UserService {
         }
         return user.get();
     }
+
+	public User getUserById(Long uid){
+		Optional<User> user = userRepository.findById(uid);
+		if(!user.isPresent()){
+//			throw new
+		}
+
+		return user.get();
+	}
 
     // Uid Id 구분 헷갈리네...
 //    public UserDto getUserByUid(int uId){

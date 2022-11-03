@@ -25,7 +25,7 @@ public class User extends BaseEntity {
     private String email;
 
     @NotNull
-    @Column(length = 100)
+    @Column(length = 200)
     private String password;
 
     @NotNull

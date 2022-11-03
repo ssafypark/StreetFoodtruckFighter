@@ -25,7 +25,7 @@ public class ReviewService {
 	private final FoodTruckRepository foodTruckRepository;
 
 	// 푸드트럭 리뷰 조회
-	public List<Review> getFoodTruckReview(Long foodTruckId){
+	public List<Review> getFoodTruckReview(Integer foodTruckId){
 		FoodTruck foodTruck = foodTruckRepository.findById(foodTruckId).orElse(null);
 //		if(foodTruck == null) throw error?
 
