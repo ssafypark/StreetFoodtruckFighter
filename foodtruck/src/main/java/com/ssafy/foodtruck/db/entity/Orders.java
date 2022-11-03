@@ -37,4 +37,8 @@ public class Orders extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "foodtruck_id")
     private FoodTruck foodTruck;
+
+//	@ManyToOne(fetch = FetchType.LAZY)
+//	@JoinColumn(name="menu_id")
+//	private Menu menu;						// 메뉴
 }
