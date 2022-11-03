@@ -1,5 +1,6 @@
 package com.ssafy.foodtruck.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.ssafy.foodtruck.db.entity.Category;
 import com.ssafy.foodtruck.db.entity.Menu;
 import com.ssafy.foodtruck.dto.MenuDto;
@@ -27,6 +28,10 @@ public class RegisterFoodTruckReq {
 	private String address; //주소
 	private Double latitude; // 위도
 	private Double longtitue; // 경도
+
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Seoul")
 	private LocalDateTime start_date; //시작일시
+
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Seoul")
 	private LocalDateTime end_date; //종료일시
 }
