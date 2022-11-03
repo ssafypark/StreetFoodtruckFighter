@@ -4,6 +4,7 @@ package com.ssafy.foodtruck.db.entity;
 import com.sun.istack.NotNull;
 import lombok.*;
 import org.hibernate.annotations.ColumnDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
@@ -16,9 +17,11 @@ import java.time.LocalDateTime;
 public class Schedule extends BaseEntity {
 
     @NotNull
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime startDate;
 
     @NotNull
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime endDate;
 
     @NotNull

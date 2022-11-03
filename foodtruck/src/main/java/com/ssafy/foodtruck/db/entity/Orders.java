@@ -3,6 +3,7 @@ package com.ssafy.foodtruck.db.entity;
 import com.sun.istack.NotNull;
 import lombok.*;
 import org.hibernate.annotations.ColumnDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
@@ -26,6 +27,7 @@ public class Orders extends BaseEntity {
     @ColumnDefault("false")
     private Boolean isCanceled;
 
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime doneDate;
 
     @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
