@@ -38,7 +38,7 @@ public class OrdersService {
 		Orders savedOrders = ordersRepository.save(orders);
 
 		List<RegisterMenuReq> menuList = registerOrdersReq.getMenuList();
-		for(RegisterMenuReq menuReq : menuList){
+		for (RegisterMenuReq menuReq : menuList) {
 			Menu menu = menuRepository.findById(menuReq.getMenuId())
 				.orElseThrow(() -> new NotFoundException(OrdersErrorMessage.NOT_FOUND_MENU));
 			ordersMenuRepository.save(OrdersMenu.builder()
@@ -65,11 +65,11 @@ public class OrdersService {
 
 		List<CurrentOrdersHistoryRes> currentOrdersHistoryResList = new ArrayList<>();
 
-		for(Orders orders : ordersList){
+		for (Orders orders : ordersList) {
 			List<OrdersMenu> ordersMenuList = ordersMenuRepository.findAllByOrders(orders);
 			List<GetOrdersMenuRes> menuList = new ArrayList<>();
 
-			for(OrdersMenu ordersMenu : ordersMenuList){
+			for (OrdersMenu ordersMenu : ordersMenuList) {
 				menuList.add(GetOrdersMenuRes.builder()
 					.menuName(ordersMenu.getMenu().getName())
 					.count(ordersMenu.getCount())
@@ -83,8 +83,6 @@ public class OrdersService {
 					.menuList(menuList).build()
 			);
 		}
-
-
 //		int count = ordersRepository.findByCount(customerId);
 //		for (Orders orders : ordersList) {
 //			OrdersMenu ordersMenu = ordersMenuRepository.findById(orders.getId())
@@ -104,20 +102,19 @@ public class OrdersService {
 		List<OrdersHistoryRes> ordersHistoryResList = new ArrayList<>();
 		List<Orders> ordersList = ordersRepository.findAllByUser(user.getId());
 
-		for(Orders order : ordersList){
+		for (Orders orders : ordersList) {
 			List<GetOrdersMenuRes> menuResList = new ArrayList<>();
-			List<OrdersMenu> ordersMenuList = ordersMenuRepository.findAllByOrders(order);
-			for(OrdersMenu ordersMenu : ordersMenuList){
+			List<OrdersMenu> ordersMenuList = ordersMenuRepository.findAllByOrders(orders);
+			for (OrdersMenu ordersMenu : ordersMenuList) {
 				menuResList.add(GetOrdersMenuRes.builder()
 					.menuName(ordersMenu.getMenu().getName())
 					.count(ordersMenu.getCount()).build());
 			}
 			boolean isReviewed = false;
-			Review review = reviewRepository.findReviewByOrdersAndUser(order, user).orElse(null);
-			if(review != null) isReviewed = true;
-			ordersHistoryResList.add(OrdersHistoryRes.of(order, isReviewed, menuResList));
+			Review review = reviewRepository.findReviewByOrdersAndUser(orders, user).orElse(null);
+			if (review != null) isReviewed = true;
+			ordersHistoryResList.add(OrdersHistoryRes.of(orders, isReviewed, menuResList));
 		}
-
 //		List<Orders> ordersList = ordersRepository.findByCustomerOrdersAll(customerId);
 //		List<OrdersHistoryRes> ordersHistoryResList = new ArrayList<>();
 
@@ -139,10 +136,10 @@ public class OrdersService {
 			.orElseThrow(() -> new NotFoundException(OrdersErrorMessage.NOT_FOUND_FOODTRUCK));
 		List<Orders> ordersList = ordersRepository.findCeoOrdersNotAccepted(foodTruck.getId());
 
-		for(Orders orders : ordersList){
+		for (Orders orders : ordersList) {
 			List<GetOrdersMenuRes> menuResList = new ArrayList<>();
 			List<OrdersMenu> ordersMenuList = ordersMenuRepository.findAllByOrders(orders);
-			for(OrdersMenu ordersMenu : ordersMenuList){
+			for (OrdersMenu ordersMenu : ordersMenuList) {
 				menuResList.add(GetOrdersMenuRes.builder()
 					.menuName(ordersMenu.getMenu().getName())
 					.count(ordersMenu.getCount())
@@ -155,7 +152,6 @@ public class OrdersService {
 				.acceptTime(orders.getRegDate())
 				.menuResList(menuResList).build());
 		}
-
 		return currentOrdersListByFoodtruckResponseList;
 
 //		User user = userRepository.findById(ceoId)
@@ -183,10 +179,10 @@ public class OrdersService {
 			.orElseThrow(() -> new NotFoundException(OrdersErrorMessage.NOT_FOUND_FOODTRUCK));
 		List<Orders> ordersList = ordersRepository.findCeoOrdersAccepted(foodTruck.getId());
 
-		for(Orders orders : ordersList){
+		for (Orders orders : ordersList) {
 			List<GetOrdersMenuRes> menuResList = new ArrayList<>();
 			List<OrdersMenu> ordersMenuList = ordersMenuRepository.findAllByOrders(orders);
-			for(OrdersMenu ordersMenu : ordersMenuList){
+			for (OrdersMenu ordersMenu : ordersMenuList) {
 				menuResList.add(GetOrdersMenuRes.builder()
 					.menuName(ordersMenu.getMenu().getName())
 					.count(ordersMenu.getCount())
@@ -199,7 +195,6 @@ public class OrdersService {
 				.acceptTime(orders.getRegDate())
 				.menuResList(menuResList).build());
 		}
-
 		return currentOrdersListByFoodtruckResponseList;
 	}
 
@@ -238,7 +233,7 @@ public class OrdersService {
 	@Transactional
 	public void doneOrders(int ceoId, int orderId) {
 		Orders orders = ordersRepository.findById(orderId)
-		.orElseThrow(() -> new NotFoundException(OrdersErrorMessage.NOT_FOUND_MENU));
+			.orElseThrow(() -> new NotFoundException(OrdersErrorMessage.NOT_FOUND_MENU));
 
 		if (ceoId != orders.getFoodTruck().getUser().getId()) {
 			throw new NotFoundException(OrdersErrorMessage.NOT_FOUND_USER);
